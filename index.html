@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>هندسة | الدفعة</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+:root{
+ --bg:#f5f5ef;
+ --card:#ffffff;
+ --ink:#172d29;
+ --muted:#71817c;
+ --accent:#ba934e;
+ --green:#173b34;
+ --line:#e2e6df;
+ --danger:#bd4545;
+}
+
+body.dark{
+ --bg:#101b19;
+ --card:#1b2926;
+ --ink:#edf2ec;
+ --muted:#a3b1aa;
+ --accent:#d6b978;
+ --green:#244b41;
+ --line:#34453f;
+ --danger:#ff8585;
+}
+
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ background:var(--bg);
+ color:var(--ink);
+ font-family:system-ui,Tahoma,sans-serif;
+ transition:.2s;
+}
+
+button,input,textarea,select{
+ font:inherit;
+}
+
+button{
+ cursor:pointer;
+ border:0;
+ border-radius:12px;
+ padding:11px 16px;
+ background:var(--green);
+ color:white;
+}
+
+button:hover{opacity:.85}
+
+button:disabled{
+ opacity:.45;
+ cursor:not-allowed;
+}
+
+header{
+ background:var(--green);
+ color:white;
+ padding:24px;
+}
+
+.header-inner{
+ max-width:1200px;
+ margin:auto;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:15px;
+}
+
+.brand{
+ font-size:23px;
+ font-weight:900;
+}
+
+.header-actions{
+ display:flex;
+ gap:8px;
+ flex-wrap:wrap;
+}
+
+.header-actions button{
+ background:#ffffff18;
+}
+
+.layout{
+ max-width:1200px;
+ margin:auto;
+ padding:22px;
+ display:grid;
+ grid-template-columns:250px minmax(0,1fr);
+ gap:22px;
+}
+
+.sidebar{
+ position:sticky;
+ top:20px;
+ align-self:start;
+ background:var(--card);
+ border:1px solid var(--line);
+ border-radius:20px;
+ padding:14px;
+}
+
+.nav-btn{
+ width:100%;
+ display:flex;
+ text-align:right;
+ align-items:center;
+ gap:10px;
+ background:transparent;
+ color:var(--ink);
+ margin-bottom:4px;
+}
+
+.nav-btn.active{
+ background:var(--green);
+ color:white;
+}
+
+main{min-width:0}
+
+.hero{
+ padding:32px;
+ border-radius:24px;
+ color:white;
+ background:
+ radial-gradient(circle at 10% 15%,#c5a66b44,transparent 45%),
+ linear-gradient(130deg,#142e29,#245147);
+ margin-bottom:22px;
+}
+
+.hero h1{
+ font-size:clamp(28px,5vw,48px);
+ margin:12px 0;
+}
+
+.hero p{
+ color:#d5dfd9;
+ line-height:1.9;
+}
+
+.tag{
+ display:inline-block;
+ padding:6px 12px;
+ border-radius:20px;
+ background:#ffffff18;
+ font-size:12px;
+}
+
+.section-title{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
+ margin:24px 0 14px;
+}
+
+.section-title h2{margin:0}
+
+.platforms{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:15px;
+}
+
+.platform{
+ display:block;
+ text-decoration:none;
+ color:var(--ink);
+ background:var(--card);
+ border:1px solid var(--line);
+ border-radius:20px;
+ padding:22px;
+ transition:.2s;
+}
+
+.platform:hover{
+ transform:translateY(-4px);
+ border-color:var(--accent);
+}
+
+.platform-icon{
+ font-size:32px;
+ margin-bottom:12px;
+}
+
+.platform p,.muted{
+ color:var(--muted);
+ font-size:14px;
+}
+
+.link-text{
+ color:var(--accent);
+ font-weight:bold;
+ font-size:14px;
+}
+
+.panel,.post,.empty{
+ background:var(--card);
+ border:1px solid var(--line);
+ border-radius:18px;
+ padding:20px;
+ margin-bottom:15px;
+}
+
+.empty{
+ text-align:center;
+ color:var(--muted);
+ padding:40px 15px;
+}
+
+input,textarea,select{
+ width:100%;
+ background:var(--bg);
+ border:1px solid var(--line);
+ color:var(--ink);
+ border-radius:12px;
+ padding:12px;
+ margin-bottom:10px;
+ outline:none;
+}
+
+textarea{
+ min-height:110px;
+ resize:vertical;
+}
+
+input:focus,textarea:focus,select:focus{
+ border-color:var(--accent);
+}
+
+.post-top{
+ display:flex;
+ justify-content:space-between;
+ gap:10px;
+ align-items:center;
+ flex-wrap:wrap;
+}
+
+.post-kind,.status{
+ background:var(--bg);
+ border:1px solid var(--line);
+ border-radius:20px;
+ padding:5px 10px;
+ font-size:12px;
+}
+
+.post h3{margin:15px 0 8px}
+
+.post-body{
+ white-space:pre-wrap;
+ line-height:1.9;
+ overflow-wrap:anywhere;
+}
+
+.post-actions{
+ display:flex;
+ gap:8px;
+ flex-wrap:wrap;
+ margin-top:15px;
+}
+
+.post-actions button{
+ font-size:13px;
+}
+
+.secondary{
+ background:var(--bg);
+ color:var(--ink);
+ border:1px solid var(--line);
+}
+
+.danger{background:var(--danger)}
+
+.comments{
+ margin-top:15px;
+ border-top:1px solid var(--line);
+ padding-top:12px;
+}
+
+.comment{
+ padding:12px;
+ background:var(--bg);
+ border-radius:12px;
+ margin-bottom:8px;
+ white-space:pre-wrap;
+ overflow-wrap:anywhere;
+}
+
+.comment-form{
+ display:flex;
+ gap:8px;
+ margin-top:12px;
+}
+
+.comment-form input{margin:0}
+
+.hidden{display:none!important}
+
+.notice{
+ padding:12px;
+ margin:10px 0;
+ border-radius:12px;
+ background:var(--bg);
+ color:var(--muted);
+}
+
+.error{color:var(--danger)}
+
+footer{
+ text-align:center;
+ color:var(--muted);
+ padding:25px;
+ font-size:13px;
+}
+
+@media(max-width:760px){
+ .layout{
+  grid-template-columns:1fr;
+  padding:12px;
+ }
+ .sidebar{
+  position:static;
+  display:flex;
+  overflow-x:auto;
+  gap:6px;
+ }
+ .nav-btn{
+  width:auto;
+  white-space:nowrap;
+ }
+ .platforms{grid-template-columns:1fr}
+ .hero{padding:22px}
+ .header-inner{flex-wrap:wrap}
+ .brand{font-size:19px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="header-inner">
+  <div>
+   <div class="brand">هندسة | الدفعة</div>
+   <small>جامعة العلوم والتقانة</small>
+  </div>
+
+  <div class="header-actions">
+   <button id="themeBtn">☾</button>
+   <button id="authBtn">تسجيل الدخول</button>
+  </div>
+ </div>
+</header>
+
+<div class="layout">
+
+<aside class="sidebar" id="navigation">
+ <button class="nav-btn active" data-page="home">⌂ الرئيسية</button>
+ <button class="nav-btn" data-page="announcement">📢 الإعلانات</button>
+ <button class="nav-btn" data-page="discussion">💬 النقاشات</button>
+ <button class="nav-btn" data-page="activity">💡 المبادرات</button>
+ <button class="nav-btn" data-page="event">📅 الفعاليات</button>
+ <button class="nav-btn" data-page="mine">📄 منشوراتي</button>
+ <button class="nav-btn hidden" id="adminNav" data-page="admin">🛡 الإدارة</button>
+</aside>
+
+<main>
+
+<div id="message" class="notice hidden"></div>
+
+<section id="authPanel" class="panel hidden">
+ <h2>تسجيل الدخول</h2>
+
+ <form id="loginForm">
+  <input id="email" type="email" placeholder="البريد الإلكتروني" required>
+  <input id="password" type="password" placeholder="كلمة المرور" required>
+  <button type="submit">دخول</button>
+  <button type="button" class="secondary" id="signupBtn">إنشاء حساب طالب</button>
+ </form>
+
+ <p class="muted">
+  إنشاء الحساب قد يتطلب تأكيد البريد حسب إعدادات Supabase.
+ </p>
+</section>
+
+<section id="homeSection">
+
+ <div class="hero">
+  <span class="tag">مجتمعنا الهندسي</span>
+  <h1>مع بعض نبني المستقبل.</h1>
+  <p>
+   مساحة رقمية تجمع طلاب دفعة الهندسة،
+   للتواصل والمعرفة والمبادرات والفعاليات.
+  </p>
+  <button id="exploreBtn" class="secondary">
+   استكشف النقاشات
+  </button>
+ </div>
+
+ <div class="section-title">
+  <h2>منصاتنا</h2>
+  <span class="muted">روابط مستقلة</span>
+ </div>
+
+ <div class="platforms">
+
+  <a class="platform"
+     href="https://ust-nour.github.io/#/"
+     target="_blank"
+     rel="noopener noreferrer">
+   <div class="platform-icon">📚</div>
+   <h3>المكتبة الهندسية</h3>
+   <p>المحاضرات والملخصات والمراجع الدراسية.</p>
+   <span class="link-text">زيارة المكتبة ←</span>
+  </a>
+
+  <a class="platform"
+     href="https://sanad-initiative.netlify.app/"
+     target="_blank"
+     rel="noopener noreferrer">
+   <div class="platform-icon">🤝</div>
+   <h3>مبادرة سند</h3>
+   <p>التكافل والدعم الطلابي.</p>
+   <span class="link-text">زيارة سند ←</span>
+  </a>
+
+ </div>
+</section>
+
+<div class="section-title">
+ <h2 id="pageTitle">آخر المستجدات</h2>
+ <button id="newPostBtn" class="hidden">+ منشور جديد</button>
+</div>
+
+<section id="composer" class="panel hidden">
+
+ <h3>إنشاء محتوى جديد</h3>
+
+ <form id="postForm">
+
+  <select id="postKind">
+   <option value="discussion">نقاش</option>
+   <option value="announcement">إعلان</option>
+   <option value="activity">مبادرة أو نشاط</option>
+   <option value="event">فعالية</option>
+  </select>
+
+  <input id="postTitle"
+         maxlength="180"
+         placeholder="عنوان المنشور"
+         required>
+
+  <textarea id="postBody"
+            maxlength="10000"
+            placeholder="اكتب التفاصيل هنا..."
+            required></textarea>
+
+  <input id="eventAt"
+         type="datetime-local"
+         class="hidden">
+
+  <button type="submit">إرسال للمراجعة</button>
+
+  <button type="button"
+          class="secondary"
+          id="cancelPostBtn">
+   إلغاء
+  </button>
+
+ </form>
+
+</section>
+
+<section id="feed">
+ <div class="empty">جاري تحميل المحتوى...</div>
+</section>
+
+</main>
+</div>
+
+<footer>
+ هندسة | الدفعة — جامعة العلوم والتقانة
+</footer>
+
+<script>
+'use strict';
+
+const SUPABASE_URL =
+ 'https://pnhwqfymdzisgqhaprzb.supabase.co';
+
+const SUPABASE_KEY =
+ 'sb_publishable_5blbYXtWnjOTrRdcjwBbKg_ecGNKIgl';
+
+const db = window.supabase.createClient(
+ SUPABASE_URL,
+ SUPABASE_KEY
+);
+
+const $ = id => document.getElementById(id);
+
+let currentUser = null;
+let currentRole = 'visitor';
+let currentPage = 'home';
+
+const titles = {
+ home:'آخر المستجدات',
+ announcement:'الإعلانات والتنويهات',
+ discussion:'النقاشات والمنشورات',
+ activity:'المبادرات والأنشطة',
+ event:'الفعاليات والمواعيد',
+ mine:'منشوراتي',
+ admin:'مراجعة المحتوى'
+};
+
+const kinds = {
+ announcement:'📢 إعلان',
+ discussion:'💬 نقاش',
+ activity:'💡 نشاط',
+ event:'📅 فعالية'
+};
+
+const statuses = {
+ draft:'بانتظار المراجعة',
+ published:'منشور',
+ hidden:'مخفي'
+};
+
+// منع تفسير محتوى المستخدم كأكواد HTML
+function escapeHTML(value=''){
+ return String(value).replace(/[&<>"']/g,c=>({
+  '&':'&amp;',
+  '<':'&lt;',
+  '>':'&gt;',
+  '"':'&quot;',
+  "'":'&#39;'
+ })[c]);
+}
+
+function notify(text,error=false){
+ $('message').textContent=text;
+ $('message').classList.toggle('error',error);
+ $('message').classList.remove('hidden');
+}
+
+function clearNotice(){
+ $('message').classList.add('hidden');
+}
+
+function formatDate(value){
+ if(!value)return '';
+ return new Date(value).toLocaleString('ar-EG',{
+  dateStyle:'medium',
+  timeStyle:'short'
+ });
+}
+
+function isStaff(){
+ return ['admin','moderator'].includes(currentRole);
+}
+
+async function syncUser(){
+
+ const {data:{user},error}=await db.auth.getUser();
+
+ currentUser=error?null:user;
+ currentRole='visitor';
+
+ if(currentUser){
+  const {data}=await db
+   .from('profiles')
+   .select('role')
+   .eq('id',currentUser.id)
+   .maybeSingle();
+
+  currentRole=data?.role||'student';
+ }
+
+ $('authBtn').textContent=
+  currentUser?'تسجيل الخروج':'تسجيل الدخول';
+
+ $('adminNav').classList.toggle(
+  'hidden',!isStaff()
+ );
+
+ $('newPostBtn').classList.toggle(
+  'hidden',!currentUser
+ );
+
+ $('newPostBtn').disabled=!currentUser;
+
+ if(!currentUser && ['mine','admin'].includes(currentPage)){
+  currentPage='home';
+ }
+}
+
+function renderNavigation(){
+
+ document.querySelectorAll('.nav-btn').forEach(btn=>{
+  btn.classList.toggle(
+   'active',btn.dataset.page===currentPage
+  );
+ });
+
+ $('homeSection').classList.toggle(
+  'hidden',currentPage!=='home'
+ );
+
+ $('pageTitle').textContent=titles[currentPage];
+
+ $('composer').classList.add('hidden');
+
+ $('newPostBtn').classList.toggle(
+  'hidden',!currentUser
+ );
+}
+
+async function changePage(page){
+
+ if(page==='mine'&&!currentUser){
+  notify('سجل الدخول لعرض منشوراتك',true);
+  return;
+ }
+
+ if(page==='admin'&&!isStaff()){
+  notify('هذه الصفحة للمشرفين فقط',true);
+  return;
+ }
+
+ currentPage=page;
+ clearNotice();
+ renderNavigation();
+ await loadPosts();
+}
+
+document.querySelectorAll('.nav-btn').forEach(btn=>{
+ btn.addEventListener('click',()=>{
+  changePage(btn.dataset.page);
+ });
+});
+
+$('exploreBtn').onclick=()=>{
+ changePage('discussion');
+};
+
+$('authBtn').onclick=async()=>{
+
+ if(currentUser){
+
+  const {error}=await db.auth.signOut();
+
+  if(error){
+   notify(error.message,true);
+   return;
+  }
+
+  $('authPanel').classList.add('hidden');
+  await syncUser();
+  renderNavigation();
+  await loadPosts();
+  notify('تم تسجيل الخروج');
+  return;
+ }
+
+ $('authPanel').classList.toggle('hidden');
+};
+
+$('loginForm').onsubmit=async e=>{
+
+ e.preventDefault();
+
+ const {error}=await db.auth.signInWithPassword({
+  email:$('email').value.trim(),
+  password:$('password').value
+ });
+
+ if(error){
+  notify('تعذر تسجيل الدخول: '+error.message,true);
+  return;
+ }
+
+ $('loginForm').reset();
+ $('authPanel').classList.add('hidden');
+
+ await syncUser();
+ renderNavigation();
+ await loadPosts();
+
+ notify('تم تسجيل الدخول بنجاح');
+};
+
+$('signupBtn').onclick=async()=>{
+
+ const email=$('email').value.trim();
+ const password=$('password').value;
+
+ if(!email||!password){
+  notify('أدخل البريد وكلمة المرور أولاً',true);
+  return;
+ }
+
+ if(password.length<8){
+  notify('استخدم كلمة مرور من 8 أحرف على الأقل',true);
+  return;
+ }
+
+ const displayName=email.split('@')[0];
+
+ const {data,error}=await db.auth.signUp({
+  email,
+  password,
+  options:{
+   data:{display_name:displayName}
+  }
+ });
+
+ if(error){
+  notify(error.message,true);
+  return;
+ }
+
+ $('password').value='';
+
+ if(data.session){
+  await syncUser();
+  renderNavigation();
+  await loadPosts();
+  notify('تم إنشاء الحساب');
+ }else{
+  notify('تحقق من بريدك لتأكيد الحساب إن كان التأكيد مطلوباً');
+ }
+};
+
+$('themeBtn').onclick=()=>{
+ document.body.classList.toggle('dark');
+
+ localStorage.setItem(
+  'engineering-theme',
+  document.body.classList.contains('dark')?'dark':'light'
+ );
+};
+
+if(localStorage.getItem('engineering-theme')==='dark'){
+ document.body.classList.add('dark');
+}
+
+$('newPostBtn').onclick=()=>{
+
+ if(!currentUser)return;
+
+ $('composer').classList.toggle('hidden');
+
+ if(['announcement','discussion','activity','event'].includes(currentPage)){
+  $('postKind').value=currentPage;
+ }
+
+ toggleEventField();
+};
+
+$('cancelPostBtn').onclick=()=>{
+ $('composer').classList.add('hidden');
+};
+
+function toggleEventField(){
+
+ $('eventAt').classList.toggle(
+  'hidden',
+  $('postKind').value!=='event'
+ );
+}
+
+$('postKind').onchange=toggleEventField;
+
+$('postForm').onsubmit=async e=>{
+
+ e.preventDefault();
+
+ if(!currentUser){
+  notify('سجل الدخول أولاً',true);
+  return;
+ }
+
+ const kind=$('postKind').value;
+ const title=$('postTitle').value.trim();
+ const body=$('postBody').value.trim();
+
+ if(!title||!body){
+  notify('العنوان والمحتوى مطلوبان',true);
+  return;
+ }
+
+ const eventAt=kind==='event'&&$('eventAt').value
+  ?new Date($('eventAt').value).toISOString()
+  :null;
+
+ const {error}=await db
+  .from('posts')
+  .insert({
+   author_id:currentUser.id,
+   kind,
+   title,
+   body,
+   event_at:eventAt
+  });
+
+ if(error){
+  notify('تعذر إنشاء المنشور: '+error.message,true);
+  return;
+ }
+
+ $('postForm').reset();
+ $('composer').classList.add('hidden');
+
+ notify('تم إرسال المنشور للمراجعة');
+
+ await changePage('mine');
+ notify('تم إرسال المنشور للمراجعة');
+};
+
+async function loadPosts(){
+
+ $('feed').innerHTML=
+  '<div class="empty">جاري التحميل...</div>';
+
+ let query=db
+  .from('posts')
+  .select('id,author_id,kind,title,body,status,event_at,created_at')
+  .order('created_at',{ascending:false})
+  .limit(100);
+
+ if(currentPage==='home'){
+  query=query.eq('status','published');
+ }
+
+ if(['announcement','discussion','activity','event'].includes(currentPage)){
+  query=query
+   .eq('status','published')
+   .eq('kind',currentPage);
+ }
+
+ if(currentPage==='mine'){
+  if(!currentUser)return;
+  query=query.eq('author_id',currentUser.id);
+ }
+
+ if(currentPage==='admin'){
+  if(!isStaff())return;
+  query=query.eq('status','draft');
+ }
+
+ const {data,error}=await query;
+
+ if(error){
+  $('feed').innerHTML=
+   '<div class="empty">تعذر تحميل المحتوى</div>';
+
+  notify(error.message,true);
+  return;
+ }
+
+ if(!data.length){
+
+  $('feed').innerHTML=`
+   <div class="empty">
+    <div style="font-size:34px">⌁</div>
+    <p>لا يوجد محتوى هنا حالياً.</p>
+    <small>المحتوى الحقيقي سيظهر عند نشره.</small>
+   </div>`;
+
+  return;
+ }
+
+ $('feed').innerHTML=data.map(renderPost).join('');
+}
+
+function renderPost(post){
+
+ const canModerate=
+  isStaff()&&
+  ['mine','admin'].includes(currentPage);
+
+ const canComment=
+  post.status==='published';
+
+ return `
+ <article class="post">
+
+  <div class="post-top">
+   <span class="post-kind">
+    ${escapeHTML(kinds[post.kind]||post.kind)}
+   </span>
+
+   <span class="muted">
+    ${escapeHTML(formatDate(post.created_at))}
+   </span>
+  </div>
+
+  <h3>${escapeHTML(post.title)}</h3>
+
+  <div class="post-body">
+   ${escapeHTML(post.body)}
+  </div>
+
+  ${post.event_at?`
+   <div class="notice">
+    موعد الفعالية:
+    ${escapeHTML(formatDate(post.event_at))}
+   </div>
+  `:''}
+
+  ${['mine','admin'].includes(currentPage)?`
+   <p class="muted">
+    الحالة: ${escapeHTML(statuses[post.status])}
+   </p>
+  `:''}
+
+  ${canModerate?`
+   <div class="post-actions">
+
+    <button onclick="moderatePost('${post.id}','published')">
+     نشر
+    </button>
+
+    <button class="danger"
+     onclick="moderatePost('${post.id}','hidden')">
+     إخفاء
+    </button>
+
+   </div>
+  `:''}
+
+  ${canComment?`
+   <div class="comments">
+
+    <button class="secondary"
+     onclick="loadComments('${post.id}')">
+     عرض التعليقات
+    </button>
+
+    <div id="comments-${post.id}"></div>
+
+    ${currentUser?`
+     <form class="comment-form"
+      onsubmit="addComment(event,'${post.id}')">
+
+      <input name="comment"
+       maxlength="2000"
+       placeholder="اكتب تعليقاً..."
+       required>
+
+      <button type="submit">إرسال</button>
+
+     </form>
+    `:'<p class="muted">سجل الدخول للتعليق.</p>'}
+
+   </div>
+  `:''}
+
+ </article>`;
+}
+
+async function moderatePost(id,status){
+
+ const {error}=await db.rpc('moderate_post',{
+  p_id:id,
+  p_status:status
+ });
+
+ if(error){
+  notify('تعذر تعديل حالة المنشور: '+error.message,true);
+  return;
+ }
+
+ notify('تم تعديل حالة المنشور');
+ await loadPosts();
+}
+
+async function addComment(event,postId){
+
+ event.preventDefault();
+
+ if(!currentUser){
+  notify('سجل الدخول أولاً',true);
+  return;
+ }
+
+ const form=event.currentTarget;
+ const body=form.elements.comment.value.trim();
+
+ if(!body)return;
+
+ const {error}=await db
+  .from('comments')
+  .insert({
+   post_id:postId,
+   author_id:currentUser.id,
+   body
+  });
+
+ if(error){
+  notify('تعذر إرسال التعليق: '+error.message,true);
+  return;
+ }
+
+ form.reset();
+ notify('تم إرسال تعليقك للمراجعة');
+}
+
+async function loadComments(postId){
+
+ const container=$('comments-'+postId);
+
+ container.textContent='جاري تحميل التعليقات...';
+
+ const {data,error}=await db
+  .from('comments')
+  .select('id,body,created_at')
+  .eq('post_id',postId)
+  .eq('status','published')
+  .order('created_at',{ascending:true});
+
+ if(error){
+  container.textContent='تعذر تحميل التعليقات';
+  return;
+ }
+
+ if(!data.length){
+  container.innerHTML=
+   '<p class="muted">لا توجد تعليقات منشورة.</p>';
+  return;
+ }
+
+ container.innerHTML=data.map(comment=>`
+  <div class="comment">
+   ${escapeHTML(comment.body)}
+   <div class="muted">
+    ${escapeHTML(formatDate(comment.created_at))}
+   </div>
+  </div>
+ `).join('');
+}
+
+async function init(){
+
+ await syncUser();
+ renderNavigation();
+ await loadPosts();
+}
+
+init().catch(error=>{
+ notify('حدث خطأ في الاتصال: '+error.message,true);
+});
+</script>
+
+</body>
+</html>
