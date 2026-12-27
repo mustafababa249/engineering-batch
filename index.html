@@ -9,487 +9,273 @@
 
 <style>
 :root{
- --bg:#f5f5ef;
- --card:#ffffff;
- --ink:#172d29;
- --muted:#71817c;
- --accent:#ba934e;
- --green:#173b34;
- --line:#e2e6df;
- --danger:#bd4545;
+ --bg:#f3f5f9;--surface:#fff;--surface-2:#f8f9fc;--ink:#171d2e;
+ --muted:#727b8e;--line:#e5e9f1;--blue:#172b70;--blue-2:#263f91;
+ --red:#c73548;--gold:#d4a34d;--shadow:0 16px 45px rgba(18,31,75,.075);
+ --radius:22px;
 }
-
 body.dark{
- --bg:#101b19;
- --card:#1b2926;
- --ink:#edf2ec;
- --muted:#a3b1aa;
- --accent:#d6b978;
- --green:#244b41;
- --line:#34453f;
- --danger:#ff8585;
+ --bg:#0b1020;--surface:#121a2d;--surface-2:#172139;--ink:#f1f3fb;
+ --muted:#9ca9c2;--line:#29344d;--blue:#9cafff;--blue-2:#344d9e;
+ --red:#f07180;--gold:#e2bb71;--shadow:0 18px 50px rgba(0,0,0,.25);
 }
-
 *{box-sizing:border-box}
-
-body{
- margin:0;
- background:var(--bg);
- color:var(--ink);
- font-family:system-ui,Tahoma,sans-serif;
- transition:.2s;
-}
-
-button,input,textarea,select{
- font:inherit;
-}
-
-button{
- cursor:pointer;
- border:0;
- border-radius:12px;
- padding:11px 16px;
- background:var(--green);
- color:white;
-}
-
-button:hover{opacity:.85}
-
-button:disabled{
- opacity:.45;
- cursor:not-allowed;
-}
-
-header{
- background:var(--green);
- color:white;
- padding:24px;
-}
-
-.header-inner{
- max-width:1200px;
- margin:auto;
- display:flex;
- align-items:center;
- justify-content:space-between;
- gap:15px;
-}
-
-.brand{
- font-size:23px;
- font-weight:900;
-}
-
-.header-actions{
- display:flex;
- gap:8px;
- flex-wrap:wrap;
-}
-
-.header-actions button{
- background:#ffffff18;
-}
-
-.layout{
- max-width:1200px;
- margin:auto;
- padding:22px;
- display:grid;
- grid-template-columns:250px minmax(0,1fr);
- gap:22px;
-}
-
-.sidebar{
- position:sticky;
- top:20px;
- align-self:start;
- background:var(--card);
- border:1px solid var(--line);
- border-radius:20px;
- padding:14px;
-}
-
-.nav-btn{
- width:100%;
- display:flex;
- text-align:right;
- align-items:center;
- gap:10px;
- background:transparent;
- color:var(--ink);
- margin-bottom:4px;
-}
-
-.nav-btn.active{
- background:var(--green);
- color:white;
-}
-
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,system-ui,sans-serif;transition:background .25s,color .25s}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer;border:0;border-radius:14px;padding:11px 16px;background:var(--blue);color:#fff;transition:transform .2s,background .2s,box-shadow .2s}
+button:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(23,43,112,.14)}
+button:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+a{color:inherit}
+.site-header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.header-inner{max-width:1320px;margin:auto;padding:12px 26px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;min-width:0}
+.brand-logo{width:48px;height:52px;display:grid;place-items:center;overflow:hidden;background:#fff;border:1px solid #e8eaf0;border-radius:13px;padding:3px;flex:none}
+.brand-logo img{width:100%;height:100%;object-fit:contain}
+.brand-copy{display:flex;flex-direction:column;gap:4px}
+.brand-copy strong{font-size:19px;letter-spacing:-.5px}
+.brand-copy small{color:var(--muted);font-size:11px}
+.header-meta{display:flex;align-items:center;gap:12px}
+.header-note{color:var(--muted);font-size:12px;display:flex;align-items:center;gap:8px}
+.live-dot{width:7px;height:7px;border-radius:50%;background:#2aa879;box-shadow:0 0 0 4px rgba(42,168,121,.12)}
+.header-actions{display:flex;align-items:center;gap:8px}
+.icon-button{width:42px;height:42px;padding:0;display:grid;place-items:center;background:var(--surface-2);color:var(--ink);border:1px solid var(--line);border-radius:14px}
+.icon-button svg{width:19px;height:19px}
+.auth-button{padding:11px 18px;background:var(--blue);font-size:13px;font-weight:700;border-radius:13px}
+.layout{max-width:1320px;margin:auto;padding:30px 26px 44px;display:grid;grid-template-columns:245px minmax(0,1fr);gap:24px}
+.sidebar{position:sticky;top:88px;align-self:start;background:var(--surface);border:1px solid var(--line);border-radius:21px;padding:15px;box-shadow:var(--shadow)}
+.nav-label{padding:7px 11px 12px;color:var(--muted);font-size:10px;font-weight:700;letter-spacing:.7px}
+.nav-btn{width:100%;display:flex;align-items:center;gap:12px;text-align:right;color:var(--muted);background:transparent;padding:12px 13px;margin:2px 0;border-radius:13px;font-size:13px;font-weight:600}
+.nav-btn:hover{background:var(--surface-2);color:var(--ink);box-shadow:none;transform:none}
+.nav-btn.active{background:rgba(23,43,112,.09);color:var(--blue)}
+.nav-ico{width:22px;height:22px;display:grid;place-items:center;flex:none}
+.nav-ico svg{width:19px;height:19px;stroke:currentColor}
+.sidebar-foot{margin-top:18px;padding:15px 12px 7px;border-top:1px solid var(--line);color:var(--muted);font-size:11px;line-height:1.8}
 main{min-width:0}
-
-.hero{
- padding:32px;
- border-radius:24px;
- color:white;
- background:
- radial-gradient(circle at 10% 15%,#c5a66b44,transparent 45%),
- linear-gradient(130deg,#142e29,#245147);
- margin-bottom:22px;
-}
-
-.hero h1{
- font-size:clamp(28px,5vw,48px);
- margin:12px 0;
-}
-
-.hero p{
- color:#d5dfd9;
- line-height:1.9;
-}
-
-.tag{
- display:inline-block;
- padding:6px 12px;
- border-radius:20px;
- background:#ffffff18;
- font-size:12px;
-}
-
-.section-title{
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:10px;
- margin:24px 0 14px;
-}
-
-.section-title h2{margin:0}
-
-.platforms{
- display:grid;
- grid-template-columns:repeat(2,minmax(0,1fr));
- gap:15px;
-}
-
-.platform{
- display:block;
- text-decoration:none;
- color:var(--ink);
- background:var(--card);
- border:1px solid var(--line);
- border-radius:20px;
- padding:22px;
- transition:.2s;
-}
-
-.platform:hover{
- transform:translateY(-4px);
- border-color:var(--accent);
-}
-
-.platform-icon{
- font-size:32px;
- margin-bottom:12px;
-}
-
-.platform p,.muted{
- color:var(--muted);
- font-size:14px;
-}
-
-.link-text{
- color:var(--accent);
- font-weight:bold;
- font-size:14px;
-}
-
-.panel,.post,.empty{
- background:var(--card);
- border:1px solid var(--line);
- border-radius:18px;
- padding:20px;
- margin-bottom:15px;
-}
-
-.empty{
- text-align:center;
- color:var(--muted);
- padding:40px 15px;
-}
-
-input,textarea,select{
- width:100%;
- background:var(--bg);
- border:1px solid var(--line);
- color:var(--ink);
- border-radius:12px;
- padding:12px;
- margin-bottom:10px;
- outline:none;
-}
-
-textarea{
- min-height:110px;
- resize:vertical;
-}
-
-input:focus,textarea:focus,select:focus{
- border-color:var(--accent);
-}
-
-.post-top{
- display:flex;
- justify-content:space-between;
- gap:10px;
- align-items:center;
- flex-wrap:wrap;
-}
-
-.post-kind,.status{
- background:var(--bg);
- border:1px solid var(--line);
- border-radius:20px;
- padding:5px 10px;
- font-size:12px;
-}
-
-.post h3{margin:15px 0 8px}
-
-.post-body{
- white-space:pre-wrap;
- line-height:1.9;
- overflow-wrap:anywhere;
-}
-
-.post-actions{
- display:flex;
- gap:8px;
- flex-wrap:wrap;
- margin-top:15px;
-}
-
-.post-actions button{
- font-size:13px;
-}
-
-.secondary{
- background:var(--bg);
- color:var(--ink);
- border:1px solid var(--line);
-}
-
-.danger{background:var(--danger)}
-
-.comments{
- margin-top:15px;
- border-top:1px solid var(--line);
- padding-top:12px;
-}
-
-.comment{
- padding:12px;
- background:var(--bg);
- border-radius:12px;
- margin-bottom:8px;
- white-space:pre-wrap;
- overflow-wrap:anywhere;
-}
-
-.comment-form{
- display:flex;
- gap:8px;
- margin-top:12px;
-}
-
+.hero{position:relative;overflow:hidden;min-height:330px;padding:42px 44px;border-radius:28px;margin-bottom:28px;color:#fff;background:radial-gradient(circle at 85% 22%,rgba(199,53,72,.34),transparent 29%),radial-gradient(circle at 70% 100%,rgba(212,163,77,.17),transparent 33%),linear-gradient(122deg,#0d173d 0%,#172b70 58%,#243b86 100%);box-shadow:0 22px 55px rgba(16,31,83,.2)}
+.hero:before{content:"";position:absolute;width:350px;height:350px;border:1px solid rgba(255,255,255,.09);border-radius:50%;left:-120px;top:-160px;box-shadow:0 0 0 35px rgba(255,255,255,.025),0 0 0 75px rgba(255,255,255,.02)}
+.hero:after{content:"";position:absolute;width:230px;height:230px;border:1px solid rgba(255,255,255,.08);border-radius:50%;right:37%;bottom:-180px;box-shadow:0 0 0 28px rgba(255,255,255,.025)}
+.hero-content{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(160px,.55fr);align-items:center;gap:32px}
+.hero-copy{max-width:700px}
+.tag{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border:1px solid rgba(255,255,255,.2);border-radius:30px;background:rgba(255,255,255,.08);font-size:11px;color:#e9edff}
+.tag .live-dot{background:#e2bb71;box-shadow:0 0 0 4px rgba(226,187,113,.15)}
+.hero h1{font-size:clamp(30px,4.2vw,54px);line-height:1.22;letter-spacing:-1.6px;margin:19px 0 13px;font-weight:900}
+.hero h1 span{color:#f1c46e}
+.hero p{max-width:580px;color:#d1d8ee;line-height:2;font-size:14px;margin:0}
+.hero-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:26px}
+.primary{background:var(--red);color:#fff}
+.primary:hover{background:#b52a3d;box-shadow:0 9px 24px rgba(199,53,72,.22)}
+.hero .primary{background:#fff;color:#172b70}
+.hero .primary:hover{background:#f0f2fa}
+.hero-link{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:#fff;padding:11px 15px;border-radius:13px;border:1px solid rgba(255,255,255,.2);font-size:13px}
+.hero-link:hover{background:rgba(255,255,255,.1)}
+.hero-visual{display:flex;justify-content:center;align-items:center;position:relative;z-index:2}
+.crest-card{width:174px;height:190px;background:#fff;border-radius:25px;padding:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 25px 55px rgba(0,0,0,.22);transform:rotate(2deg)}
+.crest-card img{width:112px;height:124px;object-fit:contain}
+.crest-card span{font-size:9px;color:#27365f;font-weight:800;letter-spacing:.35px;margin-top:5px}
+.section-title{display:flex;align-items:end;justify-content:space-between;gap:14px;margin:28px 0 15px}
+.section-title h2,.feed-heading h2{font-size:23px;letter-spacing:-.5px;margin:5px 0 0}
+.section-title p{margin:7px 0 0;color:var(--muted);font-size:12px}
+.eyebrow{font-size:10px;letter-spacing:1px;color:var(--red);font-weight:800}
+.muted{color:var(--muted);font-size:12px}
+.platforms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.platform{position:relative;min-height:180px;display:flex;flex-direction:column;align-items:flex-start;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:23px;overflow:hidden;transition:transform .22s,border-color .22s,box-shadow .22s}
+.platform:hover{transform:translateY(-4px);border-color:rgba(39,63,145,.35);box-shadow:var(--shadow)}
+.platform:after{content:"";position:absolute;width:120px;height:120px;border-radius:50%;left:-50px;bottom:-65px;background:rgba(23,43,112,.045)}
+.platform-icon{width:48px;height:48px;display:grid;place-items:center;border-radius:15px;background:rgba(23,43,112,.08);color:var(--blue);margin-bottom:16px}
+.platform-sanad .platform-icon{background:rgba(199,53,72,.09);color:var(--red)}
+.platform-icon svg{width:24px;height:24px;stroke:currentColor}
+.platform h3{margin:0 0 8px;font-size:17px}
+.platform p{margin:0 0 17px;color:var(--muted);font-size:12px;line-height:1.8}
+.link-text{margin-top:auto;display:inline-flex;align-items:center;gap:7px;color:var(--blue);font-size:12px;font-weight:800}
+.platform-sanad .link-text{color:var(--red)}
+.feed-heading{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:34px 0 15px}
+.feed-heading h2{margin:5px 0 0}
+#newPostBtn{font-size:12px;font-weight:700;display:inline-flex;align-items:center;gap:8px}
+.panel,.post,.empty{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px;margin-bottom:15px;box-shadow:0 7px 24px rgba(18,31,75,.035)}
+.auth-panel{max-width:520px;margin:0 auto 18px}
+.auth-heading h2{margin:8px 0;font-size:23px}
+.auth-heading p{color:var(--muted);font-size:12px;line-height:1.8}
+input,textarea,select{width:100%;background:var(--surface-2);border:1px solid var(--line);color:var(--ink);border-radius:13px;padding:13px 14px;margin-bottom:10px;outline:none;transition:border-color .2s,box-shadow .2s}
+input:focus,textarea:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(39,63,145,.1)}
+textarea{min-height:115px;resize:vertical;line-height:1.8}
+.secondary{background:var(--surface-2);color:var(--ink);border:1px solid var(--line)}
+.secondary:hover{background:var(--surface);box-shadow:var(--shadow)}
+.post{padding:22px 24px}
+.post-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.post-kind,.status{display:inline-flex;align-items:center;gap:7px;background:var(--surface-2);border:1px solid var(--line);border-radius:30px;padding:6px 10px;font-size:11px;color:var(--muted)}
+.post-kind svg{width:14px;height:14px;color:var(--red)}
+.post h3{font-size:18px;margin:17px 0 9px}
+.post-body{white-space:pre-wrap;line-height:2;font-size:14px;overflow-wrap:anywhere}
+.post-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
+.post-actions button{font-size:12px}
+.danger{background:var(--red)}
+.comments{margin-top:17px;border-top:1px solid var(--line);padding-top:14px}
+.comment{padding:13px 14px;background:var(--surface-2);border:1px solid var(--line);border-radius:13px;margin:9px 0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;line-height:1.8}
+.comment-form{display:flex;gap:8px;margin-top:12px}
 .comment-form input{margin:0}
-
+.empty{text-align:center;color:var(--muted);padding:46px 15px}
+.empty-mark{width:45px;height:45px;display:grid;place-items:center;margin:0 auto 10px;border-radius:15px;background:rgba(23,43,112,.08);color:var(--blue)}
+.empty-mark svg{width:24px;height:24px}
+.notice{padding:13px 15px;margin:10px 0;border-radius:13px;background:var(--surface-2);border:1px solid var(--line);color:var(--muted);font-size:13px;line-height:1.7}
+.error{color:var(--red);border-color:rgba(199,53,72,.25)}
 .hidden{display:none!important}
-
-.notice{
- padding:12px;
- margin:10px 0;
- border-radius:12px;
- background:var(--bg);
- color:var(--muted);
+footer{max-width:1320px;margin:auto;text-align:center;color:var(--muted);padding:10px 24px 30px;font-size:11px}
+footer strong{color:var(--blue)}
+@media(max-width:900px){
+ .layout{grid-template-columns:1fr;gap:16px}
+ .sidebar{position:static;display:flex;align-items:center;gap:5px;overflow-x:auto;padding:9px}
+ .nav-label,.sidebar-foot{display:none}
+ .nav-btn{width:auto;white-space:nowrap;margin:0;padding:10px 12px}
+ .hero{padding:34px}
 }
-
-.error{color:var(--danger)}
-
-footer{
- text-align:center;
- color:var(--muted);
- padding:25px;
- font-size:13px;
-}
-
-@media(max-width:760px){
- .layout{
-  grid-template-columns:1fr;
-  padding:12px;
- }
- .sidebar{
-  position:static;
-  display:flex;
-  overflow-x:auto;
-  gap:6px;
- }
- .nav-btn{
-  width:auto;
-  white-space:nowrap;
- }
+@media(max-width:650px){
+ .header-inner{padding:10px 14px}
+ .brand-logo{width:42px;height:46px}
+ .brand-copy strong{font-size:16px}
+ .brand-copy small{font-size:9px}
+ .header-note{display:none}
+ .auth-button{padding:10px 12px;font-size:11px}
+ .icon-button{width:38px;height:38px}
+ .layout{padding:14px 13px 28px}
+ .hero{padding:26px 23px;border-radius:22px;min-height:0}
+ .hero-content{grid-template-columns:1fr;gap:20px}
+ .hero-visual{display:none}
+ .hero h1{font-size:34px}
+ .hero p{font-size:12px}
+ .hero-actions{margin-top:20px}
  .platforms{grid-template-columns:1fr}
- .hero{padding:22px}
- .header-inner{flex-wrap:wrap}
- .brand{font-size:19px}
+ .platform{min-height:150px;padding:19px}
+ .section-title h2,.feed-heading h2{font-size:20px}
+ .panel,.post{padding:17px}
+ .feed-heading{align-items:center}
+ .comment-form{flex-direction:column}
+ .comment-form button{width:100%}
 }
 </style>
 </head>
 
-<body>
-
-<header>
+<header class="site-header">
  <div class="header-inner">
-  <div>
-   <div class="brand">هندسة | الدفعة</div>
-   <small>جامعة العلوم والتقانة</small>
-  </div>
-
-  <div class="header-actions">
-   <button id="themeBtn">☾</button>
-   <button id="authBtn">تسجيل الدخول</button>
+  <a class="brand" href="#" aria-label="الرئيسية">
+   <span class="brand-logo"><img src="/assets/university-logo.svg" alt="شعار جامعة العلوم والتقانة"></span>
+   <span class="brand-copy">
+    <strong>هندسة | الدفعة</strong>
+    <small>جامعة العلوم والتقانة · مجتمع طلابي</small>
+   </span>
+  </a>
+  <div class="header-meta">
+   <span class="header-note"><span class="live-dot"></span> مساحة تجمع دفعتنا</span>
+   <div class="header-actions">
+    <button id="themeBtn" class="icon-button" type="button" aria-label="تغيير المظهر">
+     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v2M12 19v2M4.22 4.22l1.42 1.42m12.72 12.72 1.42 1.42M3 12h2m14 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/><circle cx="12" cy="12" r="4"/></svg>
+    </button>
+    <button id="authBtn" class="auth-button" type="button">تسجيل الدخول</button>
+   </div>
   </div>
  </div>
 </header>
 
 <div class="layout">
-
 <aside class="sidebar" id="navigation">
- <button class="nav-btn active" data-page="home">⌂ الرئيسية</button>
- <button class="nav-btn" data-page="announcement">📢 الإعلانات</button>
- <button class="nav-btn" data-page="discussion">💬 النقاشات</button>
- <button class="nav-btn" data-page="activity">💡 المبادرات</button>
- <button class="nav-btn" data-page="event">📅 الفعاليات</button>
- <button class="nav-btn" data-page="mine">📄 منشوراتي</button>
- <button class="nav-btn hidden" id="adminNav" data-page="admin">🛡 الإدارة</button>
+ <div class="nav-label">القائمة الرئيسية</div>
+ <button class="nav-btn active" data-page="home" type="button"><span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7"/><path d="M5 9v12h14V9"/><path d="M9 21v-7h6v7"/></svg></span>الرئيسية</button>
+ <button class="nav-btn" data-page="announcement" type="button"><span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 13v-2Z"/><path d="M11 15 13 21H8l-2-8"/><path d="M21 9v6"/></svg></span>الإعلانات</button>
+ <button class="nav-btn" data-page="discussion" type="button"><span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5Z"/></svg></span>النقاشات</button>
+ <button class="nav-btn" data-page="activity" type="button"><span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4"/><path d="M15.1 14c.4-.8 1.2-1.4 1.9-2.2A6 6 0 1 0 7 11.8c.7.8 1.6 1.4 1.9 2.2.2.5.3 1 .3 2h5.6c0-1 .1-1.5.3-2Z"/></svg></span>المبادرات</button>
+ <button class="nav-btn" data-page="event" type="button"><span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></span>الفعاليات</button>
+ <button class="nav-btn" data-page="mine" type="button"><span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></svg></span>منشوراتي</button>
+ <button class="nav-btn hidden" id="adminNav" data-page="admin" type="button"><span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg></span>الإدارة</button>
+ <div class="sidebar-foot">جامعة العلوم والتقانة<br>دفعتنا، معرفتنا، ومساحتنا المشتركة.</div>
 </aside>
 
 <main>
+ <div id="message" class="notice hidden"></div>
 
-<div id="message" class="notice hidden"></div>
+ <section id="authPanel" class="panel auth-panel hidden">
+  <div class="auth-heading">
+   <span class="eyebrow">مساحتك الطلابية</span>
+   <h2>مرحباً بعودتك</h2>
+   <p>سجّل الدخول للمشاركة في النقاشات ونشر المحتوى والتفاعل مع زملائك.</p>
+  </div>
+  <form id="loginForm">
+   <input id="email" type="email" placeholder="البريد الإلكتروني" autocomplete="username" required>
+   <input id="password" type="password" placeholder="كلمة المرور" autocomplete="current-password" required>
+   <button type="submit" class="primary">دخول إلى حسابك</button>
+   <button type="button" class="secondary" id="signupBtn">إنشاء حساب طالب</button>
+  </form>
+  <p class="muted">قد يتطلب إنشاء الحساب تأكيد البريد الإلكتروني حسب إعدادات المنصة.</p>
+ </section>
 
-<section id="authPanel" class="panel hidden">
- <h2>تسجيل الدخول</h2>
+ <section id="homeSection">
+  <div class="hero">
+   <div class="hero-content">
+    <div class="hero-copy">
+     <span class="tag"><span class="live-dot"></span> مجتمع دفعة الهندسة</span>
+     <h1>هنا تبدأ أفكارنا.<br><span>وهنا نصنع أثرنا.</span></h1>
+     <p>مساحة رقمية لطلاب دفعتنا؛ نشارك المعرفة، نناقش الأفكار، نعلن عن المبادرات والفعاليات، ونبني مجتمعاً هندسياً أقرب لبعضه.</p>
+     <div class="hero-actions">
+      <button id="exploreBtn" class="primary" type="button">استكشف النقاشات <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <a class="hero-link" href="https://ust-nour.github.io/#/" target="_blank" rel="noopener noreferrer">المكتبة الهندسية <span>↗</span></a>
+     </div>
+    </div>
+    <div class="hero-visual">
+     <div class="crest-card">
+      <img src="/assets/university-logo.svg" alt="شعار جامعة العلوم والتقانة">
+      <span>UNIVERSITY OF SCIENCE &amp; TECHNOLOGY</span>
+     </div>
+    </div>
+   </div>
+  </div>
 
- <form id="loginForm">
-  <input id="email" type="email" placeholder="البريد الإلكتروني" required>
-  <input id="password" type="password" placeholder="كلمة المرور" required>
-  <button type="submit">دخول</button>
-  <button type="button" class="secondary" id="signupBtn">إنشاء حساب طالب</button>
- </form>
+  <div class="section-title">
+   <div><span class="eyebrow">مساحات مستقلة</span><h2>منصاتنا</h2><p>كل منصة تحتفظ بهويتها وتجربتها المستقلة.</p></div>
+   <span class="muted">روابط خارجية</span>
+  </div>
 
- <p class="muted">
-  إنشاء الحساب قد يتطلب تأكيد البريد حسب إعدادات Supabase.
- </p>
-</section>
+  <div class="platforms">
+   <a class="platform" href="https://ust-nour.github.io/#/" target="_blank" rel="noopener noreferrer">
+    <span class="platform-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/><path d="M8 7h8M8 11h8"/></svg></span>
+    <h3>المكتبة الهندسية</h3>
+    <p>المحاضرات والملخصات والمراجع الدراسية في مكان واحد.</p>
+    <span class="link-text">زيارة المكتبة <span>↗</span></span>
+   </a>
+   <a class="platform platform-sanad" href="https://sanad-initiative.netlify.app/" target="_blank" rel="noopener noreferrer">
+    <span class="platform-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.4-9-9.2C1.4 7.7 4.2 4 8 4c1.8 0 3.2.9 4 2.2C12.8 4.9 14.2 4 16 4c3.8 0 6.6 3.7 5 7.8-2 4.8-9 9.2-9 9.2Z"/><path d="M8 12h8M12 8v8"/></svg></span>
+    <h3>مبادرة سند</h3>
+    <p>مبادرة التكافل والدعم الطلابي، بهويتها ومنصتها المستقلة.</p>
+    <span class="link-text">زيارة سند <span>↗</span></span>
+   </a>
+  </div>
+ </section>
 
-<section id="homeSection">
-
- <div class="hero">
-  <span class="tag">مجتمعنا الهندسي</span>
-  <h1>مع بعض نبني المستقبل.</h1>
-  <p>
-   مساحة رقمية تجمع طلاب دفعة الهندسة،
-   للتواصل والمعرفة والمبادرات والفعاليات.
-  </p>
-  <button id="exploreBtn" class="secondary">
-   استكشف النقاشات
-  </button>
+ <div class="feed-heading">
+  <div><span class="eyebrow">من مجتمع الدفعة</span><h2 id="pageTitle">آخر المستجدات</h2></div>
+  <button id="newPostBtn" class="hidden primary" type="button"><span>+</span> منشور جديد</button>
  </div>
 
- <div class="section-title">
-  <h2>منصاتنا</h2>
-  <span class="muted">روابط مستقلة</span>
- </div>
+ <section id="composer" class="panel hidden">
+  <h3>إنشاء محتوى جديد</h3>
+  <form id="postForm">
+   <select id="postKind">
+    <option value="discussion">نقاش</option>
+    <option value="announcement">إعلان</option>
+    <option value="activity">مبادرة أو نشاط</option>
+    <option value="event">فعالية</option>
+   </select>
+   <input id="postTitle" maxlength="180" placeholder="عنوان المنشور" required>
+   <textarea id="postBody" maxlength="10000" placeholder="اكتب التفاصيل هنا..." required></textarea>
+   <input id="eventAt" type="datetime-local" class="hidden">
+   <button type="submit" class="primary">إرسال للمراجعة</button>
+   <button type="button" class="secondary" id="cancelPostBtn">إلغاء</button>
+  </form>
+ </section>
 
- <div class="platforms">
-
-  <a class="platform"
-     href="https://ust-nour.github.io/#/"
-     target="_blank"
-     rel="noopener noreferrer">
-   <div class="platform-icon">📚</div>
-   <h3>المكتبة الهندسية</h3>
-   <p>المحاضرات والملخصات والمراجع الدراسية.</p>
-   <span class="link-text">زيارة المكتبة ←</span>
-  </a>
-
-  <a class="platform"
-     href="https://sanad-initiative.netlify.app/"
-     target="_blank"
-     rel="noopener noreferrer">
-   <div class="platform-icon">🤝</div>
-   <h3>مبادرة سند</h3>
-   <p>التكافل والدعم الطلابي.</p>
-   <span class="link-text">زيارة سند ←</span>
-  </a>
-
- </div>
-</section>
-
-<div class="section-title">
- <h2 id="pageTitle">آخر المستجدات</h2>
- <button id="newPostBtn" class="hidden">+ منشور جديد</button>
-</div>
-
-<section id="composer" class="panel hidden">
-
- <h3>إنشاء محتوى جديد</h3>
-
- <form id="postForm">
-
-  <select id="postKind">
-   <option value="discussion">نقاش</option>
-   <option value="announcement">إعلان</option>
-   <option value="activity">مبادرة أو نشاط</option>
-   <option value="event">فعالية</option>
-  </select>
-
-  <input id="postTitle"
-         maxlength="180"
-         placeholder="عنوان المنشور"
-         required>
-
-  <textarea id="postBody"
-            maxlength="10000"
-            placeholder="اكتب التفاصيل هنا..."
-            required></textarea>
-
-  <input id="eventAt"
-         type="datetime-local"
-         class="hidden">
-
-  <button type="submit">إرسال للمراجعة</button>
-
-  <button type="button"
-          class="secondary"
-          id="cancelPostBtn">
-   إلغاء
-  </button>
-
- </form>
-
-</section>
-
-<section id="feed">
- <div class="empty">جاري تحميل المحتوى...</div>
-</section>
-
+ <section id="feed"><div class="empty">جاري تحميل المحتوى...</div></section>
 </main>
 </div>
 
-<footer>
- هندسة | الدفعة — جامعة العلوم والتقانة
-</footer>
+<footer><strong>هندسة | الدفعة</strong> — جامعة العلوم والتقانة · مساحة طلابية تجمعنا</footer>
 
 <script>
 'use strict';
@@ -522,11 +308,24 @@ const titles = {
 };
 
 const kinds = {
- announcement:'📢 إعلان',
- discussion:'💬 نقاش',
- activity:'💡 نشاط',
- event:'📅 فعالية'
+ announcement:'إعلان',
+ discussion:'نقاش',
+ activity:'مبادرة أو نشاط',
+ event:'فعالية'
 };
+
+const iconPaths = {
+ announcement:'<path d="m3 11 18-5v12L3 13v-2Z"/><path d="M11 15 13 21H8l-2-8"/>',
+ discussion:'<path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5Z"/>',
+ activity:'<path d="M9 18h6M10 22h4"/><path d="M15.1 14c.4-.8 1.2-1.4 1.9-2.2A6 6 0 1 0 7 11.8c.7.8 1.6 1.4 1.9 2.2.2.5.3 1 .3 2h5.6c0-1 .1-1.5.3-2Z"/>',
+ event:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/>',
+ sparkles:'<path d="m12 3 1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3Z"/><path d="m19 14 1.1 2.9L23 18l-2.9 1.1L19 22l-1.1-2.9L15 18l2.9-1.1L19 14Z"/>',
+ moon:'<path d="M20.8 13A8.5 8.5 0 0 1 11 3.2 8.7 8.7 0 1 0 20.8 13Z"/>',
+ sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>'
+};
+function icon(name,size=18){
+ return `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${iconPaths[name]||iconPaths.sparkles}</svg>`;
+}
 
 const statuses = {
  draft:'بانتظار المراجعة',
@@ -741,16 +540,15 @@ $('signupBtn').onclick=async()=>{
 
 $('themeBtn').onclick=()=>{
  document.body.classList.toggle('dark');
-
- localStorage.setItem(
-  'engineering-theme',
-  document.body.classList.contains('dark')?'dark':'light'
- );
+ const theme=document.body.classList.contains('dark')?'dark':'light';
+ localStorage.setItem('engineering-theme',theme);
+ $('themeBtn').innerHTML=icon(theme==='dark'?'sun':'moon',19);
 };
 
 if(localStorage.getItem('engineering-theme')==='dark'){
  document.body.classList.add('dark');
 }
+$('themeBtn').innerHTML=icon(document.body.classList.contains('dark')?'sun':'moon',19);
 
 $('newPostBtn').onclick=()=>{
 
@@ -870,7 +668,7 @@ async function loadPosts(){
 
   $('feed').innerHTML=`
    <div class="empty">
-    <div style="font-size:34px">⌁</div>
+    <div class="empty-mark">${icon('sparkles',24)}</div>
     <p>لا يوجد محتوى هنا حالياً.</p>
     <small>المحتوى الحقيقي سيظهر عند نشره.</small>
    </div>`;
@@ -895,7 +693,7 @@ function renderPost(post){
 
   <div class="post-top">
    <span class="post-kind">
-    ${escapeHTML(kinds[post.kind]||post.kind)}
+    ${icon(post.kind,14)}${escapeHTML(kinds[post.kind]||post.kind)}
    </span>
 
    <span class="muted">
